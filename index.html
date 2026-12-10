@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Heaven | Curated Botanical Boutique — greenheaven.bd</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Luxury) & Plus Jakarta Sans (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        botanical: {
+                            50: '#F4F7F4',
+                            100: '#E3ECE4',
+                            200: '#C5D8C7',
+                            300: '#9BBBA0',
+                            400: '#6E9975',
+                            500: '#4B7B54',
+                            600: '#376040',
+                            700: '#2B4C33',
+                            800: '#1B3B2B',
+                            900: '#12291E',
+                        },
+                        cream: {
+                            50: '#FDFCFA',
+                            100: '#F9F8F4',
+                            200: '#EFECE4',
+                        },
+                        terracotta: {
+                            500: '#C86D51',
+                            600: '#B0573C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-botanical-800 selection:text-white">
+
+    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+    <div class="bg-botanical-900 text-botanical-100 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+            <span class="flex items-center gap-1.5">
+                <i data-lucide="truck" class="w-3.5 h-3.5 text-botanical-300"></i>
+                <span data-i18n="top_delivery">Safe & Cushioned Plant Delivery Across Dhaka & All Bangladesh</span>
+            </span>
+            <span class="hidden md:inline text-botanical-500">•</span>
+            <span class="hidden md:flex items-center gap-1.5 text-botanical-200">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-botanical-300"></i>
+                <span data-i18n="top_guarantee">100% Live Arrival Guarantee</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-botanical-200/70 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-4 h-20">
+                <!-- Brand Logo -->
+                <a href="#" onclick="switchView('storefront'); window.scrollTo(0,0); return false;" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 mr-2 lg:mr-6">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-botanical-800 text-cream-100 flex items-center justify-center shadow-sm group-hover:bg-botanical-700 transition-colors shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-editorial text-xl sm:text-3xl font-bold text-botanical-900 tracking-tight whitespace-nowrap block leading-none">Green Heaven</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-botanical-600 font-semibold block -mt-0.5">greenheaven.bd</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav id="storefront-nav-links" class="hidden lg:flex items-center gap-7 xl:gap-9 text-sm font-medium text-botanical-800 whitespace-nowrap">
+                    <a href="#shop-section" onclick="switchView('storefront')" data-i18n="nav_shop" class="hover:text-botanical-500 transition-colors">Shop Plants</a>
+                    <a href="#about-section" onclick="switchView('storefront')" data-i18n="nav_about" class="hover:text-botanical-500 transition-colors">Our Story</a>
+                    <a href="#policies-section" onclick="switchView('storefront')" data-i18n="nav_policies" class="hover:text-botanical-500 transition-colors">Delivery & Care</a>
+                    <a href="#contact-section" onclick="switchView('storefront')" data-i18n="nav_contact" class="hover:text-botanical-500 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <!-- Bilingual Language Switcher (English / বাংলা) -->
+                    <div class="inline-flex items-center p-0.5 rounded-full bg-botanical-100 border border-botanical-200/90 text-xs font-bold" role="group" aria-label="Language Switcher">
+                        <button id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-full bg-botanical-800 text-white transition-all">EN</button>
+                        <button id="lang-btn-bn" onclick="setLanguage('bn')" class="px-2.5 py-1.5 rounded-full text-botanical-800 hover:text-botanical-950 transition-all">বাংলা</button>
+                    </div>
+
+                    <!-- Admin Portal Button -->
+                    <button id="admin-nav-btn" onclick="handleAdminNavClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-semibold border border-botanical-300 text-botanical-800 hover:bg-botanical-800 hover:text-white transition-all shadow-2xs whitespace-nowrap">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span id="admin-nav-label" class="hidden sm:inline">Admin Login</span>
+                    </button>
+
+                    <!-- Cart Drawer Trigger -->
+                    <button id="cart-trigger-btn" onclick="openCartDrawer()" class="relative flex items-center gap-2 bg-botanical-800 hover:bg-botanical-900 text-white px-3.5 sm:px-4 py-2.5 rounded-full text-sm font-semibold transition-all shadow-sm whitespace-nowrap">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span data-i18n="nav_cart" class="hidden sm:inline">Cart</span>
+                        <span id="cart-badge" class="bg-terracotta-500 text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+
+                    <!-- Mobile & Tablet Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-botanical-800 hover:bg-botanical-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile & Tablet Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream-100 border-b border-botanical-200 px-4 pt-2 pb-5 space-y-2">
+            <a href="#shop-section" onclick="switchView('storefront'); toggleMobileMenu()" data-i18n="nav_shop" class="block px-3 py-2.5 rounded-xl text-botanical-900 font-medium hover:bg-botanical-100">Shop Plants</a>
+            <a href="#about-section" onclick="switchView('storefront'); toggleMobileMenu()" data-i18n="nav_about" class="block px-3 py-2.5 rounded-xl text-botanical-900 font-medium hover:bg-botanical-100">About Green Heaven</a>
+            <a href="#policies-section" onclick="switchView('storefront'); toggleMobileMenu()" data-i18n="nav_policies" class="block px-3 py-2.5 rounded-xl text-botanical-900 font-medium hover:bg-botanical-100">Delivery, Payment & Returns</a>
+            <a href="#contact-section" onclick="switchView('storefront'); toggleMobileMenu()" data-i18n="nav_contact" class="block px-3 py-2.5 rounded-xl text-botanical-900 font-medium hover:bg-botanical-100">Contact & Support</a>
+            <button onclick="handleAdminNavClick(); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl text-botanical-900 font-semibold hover:bg-botanical-100 flex items-center gap-2">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span id="mobile-admin-label">Admin Login</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 1: CUSTOMER STOREFRONT                                               -->
+    <!-- ========================================================================= -->
+    <main id="storefront-view" class="block">
+        
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-botanical-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Hero Left Content -->
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-botanical-100 border border-botanical-200 text-botanical-800 text-xs font-semibold tracking-wide uppercase">
+                            <span class="w-2 h-2 rounded-full bg-botanical-600 animate-pulse"></span>
+                            <span data-i18n="hero_badge">Trusted Online Nursery in Bangladesh</span>
+                        </div>
+                        
+                        <h1 data-i18n="hero_title" class="text-4xl sm:text-5xl lg:text-6xl font-bold text-botanical-900 leading-[1.15] tracking-tight">
+                            Bring Living Serenity Into Your <span class="italic font-normal text-botanical-600">Everyday Space.</span>
+                        </h1>
+                        
+                        <p data-i18n="hero_subtitle" class="text-base sm:text-lg text-botanical-700/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            From air-purifying indoor foliage to rare collector specimens and handcrafted ceramic pots—hand-nurtured at Green Heaven and delivered safely to your doorstep.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="#shop-section" class="w-full sm:w-auto px-8 py-4 rounded-full bg-botanical-800 hover:bg-botanical-900 text-white font-semibold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                <span data-i18n="hero_cta_primary">Explore Plant Collection</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#about-section" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-botanical-50 text-botanical-900 border border-botanical-200 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="sprout" class="w-4 h-4 text-botanical-600"></i>
+                                <span data-i18n="hero_cta_secondary">Why Green Heaven?</span>
+                            </a>
+                        </div>
+
+                        <!-- Trust Metrics -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-botanical-200/80 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <p data-i18n="stat_1_val" class="font-editorial text-2xl sm:text-3xl font-bold text-botanical-900">4,500+</p>
+                                <p data-i18n="stat_1_lbl" class="text-xs text-botanical-600 font-medium">Happy Plant Parents</p>
+                            </div>
+                            <div>
+                                <p data-i18n="stat_2_val" class="font-editorial text-2xl sm:text-3xl font-bold text-botanical-900">64 Districts</p>
+                                <p data-i18n="stat_2_lbl" class="text-xs text-botanical-600 font-medium">Safe Courier Network</p>
+                            </div>
+                            <div>
+                                <p data-i18n="stat_3_val" class="font-editorial text-2xl sm:text-3xl font-bold text-botanical-900">100%</p>
+                                <p data-i18n="stat_3_lbl" class="text-xs text-botanical-600 font-medium">Healthy Root Guarantee</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Showcase Card -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] bg-botanical-100">
+                            <img 
+                                src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1200&q=85" 
+                                onerror="this.src='https://placehold.co/800x600/2B4C33/F9F8F4?text=Green+Heaven+Botanicals'"
+                                alt="Lush Indoor Plants at Green Heaven" 
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-botanical-900/50 via-transparent to-transparent"></div>
+                            
+                            <!-- Floating Badge on Hero Image -->
+                            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-botanical-100 max-w-xs">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-botanical-100 text-botanical-800 flex items-center justify-center shrink-0">
+                                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p data-i18n="hero_card_tag" class="text-xs font-bold uppercase tracking-wider text-botanical-600">Community Favorite</p>
+                                        <p data-i18n="hero_card_title" class="text-sm font-bold text-botanical-900">Loved by our Facebook Family</p>
+                                        <p data-i18n="hero_card_sub" class="text-xs text-botanical-600">Now ordering is faster & easier online!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PLANT CATALOG & SHOP SECTION -->
+        <section id="shop-section" class="py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span data-i18n="shop_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-botanical-600 block mb-2">Curated Nursery Collection</span>
+                        <h2 data-i18n="shop_heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-botanical-900">Explore Our Plants</h2>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="relative w-full md:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-botanical-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="catalog-search" 
+                            oninput="renderStorefrontCatalog()"
+                            data-i18n-placeholder="shop_search_placeholder"
+                            placeholder="Search Monstera, Snake Plant..." 
+                            class="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-botanical-200 text-sm text-botanical-900 placeholder:text-botanical-400 focus:outline-none focus:border-botanical-600 focus:ring-2 focus:ring-botanical-600/15 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar">
+                    <!-- Dynamically populated by JS -->
+                </div>
+
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
+                    <!-- Dynamically populated by JS -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="empty-catalog-state" class="hidden text-center py-16 bg-white rounded-3xl border border-botanical-200/70">
+                    <div class="w-14 h-14 rounded-2xl bg-botanical-100 text-botanical-700 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="leaf" class="w-7 h-7"></i>
+                    </div>
+                    <h3 data-i18n="empty_search_title" class="text-2xl font-bold text-botanical-900 mb-1">No matching plants found</h3>
+                    <p data-i18n="empty_search_sub" class="text-sm text-botanical-600 mb-5">Try clearing your search or exploring another botanical category.</p>
+                    <button onclick="resetCatalogFilters()" data-i18n="empty_search_btn" class="px-6 py-2.5 rounded-full bg-botanical-800 text-white text-sm font-semibold hover:bg-botanical-900 transition-colors">
+                        Show All Plants
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT GREEN HEAVEN SECTION -->
+        <section id="about-section" class="py-16 lg:py-24 bg-botanical-900 text-cream-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl overflow-hidden border border-botanical-700 shadow-2xl aspect-[4/5]">
+                            <img 
+                                src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=85" 
+                                onerror="this.src='https://placehold.co/600x750/1B3B2B/E3ECE4?text=Green+Heaven+Nursery'"
+                                alt="Green Heaven Nursery Care" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <span data-i18n="about_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-botanical-300">About Green Heaven</span>
+                        <h2 data-i18n="about_heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                            Rooted in Passion, Grown with Care for Every Home in Bangladesh.
+                        </h2>
+                        <p data-i18n="about_p1" class="text-botanical-200 text-base sm:text-lg leading-relaxed">
+                            What started as a humble passion project sharing healthy indoor and balcony plants with plant lovers on Facebook has blossomed into <strong class="text-white">Green Heaven (greenheaven.bd)</strong>—a dedicated botanical studio committed to making urban living greener, calmer, and healthier.
+                        </p>
+                        <p data-i18n="about_p2" class="text-botanical-200 text-base leading-relaxed">
+                            Every single plant in our nursery is acclimated to Bangladesh's climate, potted in nutrient-rich organic cocopeat & vermicompost mixes, and inspected for pest-free foliage before it ever leaves our greenhouse.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4">
+                            <div class="p-5 rounded-2xl bg-botanical-800/70 border border-botanical-700/80">
+                                <i data-lucide="heart-handshake" class="w-6 h-6 text-botanical-300 mb-3"></i>
+                                <h4 data-i18n="about_card1_title" class="font-sans font-bold text-white text-base mb-1">Acclimated & Pest-Free</h4>
+                                <p data-i18n="about_card1_desc" class="text-xs text-botanical-200 leading-relaxed">Grown in natural light and organic soil blends so your plant thrives effortlessly indoors.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-botanical-800/70 border border-botanical-700/80">
+                                <i data-lucide="package-check" class="w-6 h-6 text-botanical-300 mb-3"></i>
+                                <h4 data-i18n="about_card2_title" class="font-sans font-bold text-white text-base mb-1">Damage-Proof Packaging</h4>
+                                <p data-i18n="about_card2_desc" class="text-xs text-botanical-200 leading-relaxed">Custom ventilated boxes and soil-lock wrapping ensure zero leaf bruising in transit.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESSENTIAL BUSINESS INFORMATION: DELIVERY, PAYMENTS, RETURNS & SUPPORT -->
+        <section id="policies-section" class="py-16 lg:py-24 border-b border-botanical-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span data-i18n="pol_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-botanical-600 block mb-2">Customer Care & Transparency</span>
+                    <h2 data-i18n="pol_heading" class="text-3xl sm:text-4xl font-bold text-botanical-900">Everything You Need to Know</h2>
+                    <p data-i18n="pol_sub" class="text-sm sm:text-base text-botanical-700 mt-2">Clear policies designed to give you complete confidence when ordering live plants online.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Delivery Information -->
+                    <div class="bg-white p-7 rounded-3xl border border-botanical-200/80 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-botanical-100 text-botanical-800 flex items-center justify-center mb-5">
+                                <i data-lucide="truck" class="w-6 h-6"></i>
+                            </div>
+                            <h3 data-i18n="pol_del_title" class="text-2xl font-bold text-botanical-900 mb-3">Delivery Information</h3>
+                            <ul class="space-y-2.5 text-sm text-botanical-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_del_1"><strong>Inside Dhaka:</strong> 24–48 hours home delivery (৳80 flat rate).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_del_2"><strong>Outside Dhaka:</strong> 2–4 days via Steadfast / Pathao / Sundarban Courier (৳150).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_del_3">Orders above <strong>৳3,999+</strong> enjoy free shipping!</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="bg-white p-7 rounded-3xl border border-botanical-200/80 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-botanical-100 text-botanical-800 flex items-center justify-center mb-5">
+                                <i data-lucide="wallet" class="w-6 h-6"></i>
+                            </div>
+                            <h3 data-i18n="pol_pay_title" class="text-2xl font-bold text-botanical-900 mb-3">Payment Methods</h3>
+                            <ul class="space-y-2.5 text-sm text-botanical-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_pay_1"><strong>Cash on Delivery (COD):</strong> Available nationwide upon receiving your plants.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_pay_2"><strong>Mobile Banking:</strong> bKash, Nagad & Rocket Merchant/Personal payment.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_pay_3"><strong>Bank Transfer:</strong> City Bank & Dutch-Bangla Bank supported.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Return & Refund Policy -->
+                    <div class="bg-white p-7 rounded-3xl border border-botanical-200/80 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-botanical-100 text-botanical-800 flex items-center justify-center mb-5">
+                                <i data-lucide="refresh-ccw" class="w-6 h-6"></i>
+                            </div>
+                            <h3 data-i18n="pol_ret_title" class="text-2xl font-bold text-botanical-900 mb-3">Return & Refund Policy</h3>
+                            <ul class="space-y-2.5 text-sm text-botanical-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_ret_1"><strong>Live Arrival Guarantee:</strong> If a plant arrives damaged in transit, send an unboxing photo within 24 hours.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_ret_2">We provide a <strong>100% free replacement</strong> or full bKash/Nagad refund immediately.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_ret_3">Instant return accepted at the doorstep if the item doesn't match your order.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Customer Support -->
+                    <div class="bg-white p-7 rounded-3xl border border-botanical-200/80 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-botanical-100 text-botanical-800 flex items-center justify-center mb-5">
+                                <i data-lucide="headphones" class="w-6 h-6"></i>
+                            </div>
+                            <h3 data-i18n="pol_sup_title" class="text-2xl font-bold text-botanical-900 mb-3">Customer Support</h3>
+                            <ul class="space-y-2.5 text-sm text-botanical-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_sup_1"><strong>Free Plant Care Help:</strong> Lifetime watering, sunlight & fertilizer guidance after purchase.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_sup_2"><strong>Support Hours:</strong> Sat – Thu, 9:00 AM – 10:00 PM (BST).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-botanical-600 font-bold">•</span>
+                                    <span data-i18n="pol_sup_3">Direct WhatsApp & Facebook Messenger consultation anytime.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT & FOOTER SECTION -->
+        <footer id="contact-section" class="bg-cream-200/70 pt-16 pb-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-botanical-200">
+                    
+                    <!-- Brand Info -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-botanical-800 text-white flex items-center justify-center">
+                                <i data-lucide="sprout" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="font-editorial text-2xl font-bold text-botanical-900 block leading-none">Green Heaven</span>
+                                <span class="text-xs text-botanical-600 font-semibold">greenheaven.bd</span>
+                            </div>
+                        </div>
+                        <p data-i18n="footer_desc" class="text-sm text-botanical-700 max-w-md leading-relaxed">
+                            Your premier online destination in Bangladesh for curated indoor plants, flowering balcony beauties, succulents, and eco-friendly planters.
+                        </p>
+                        <div class="flex items-center gap-3 pt-2">
+                            <a href="https://www.facebook.com/search/top?q=Green%20Heaven" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-botanical-800 text-white text-xs font-semibold hover:bg-botanical-900 transition-colors">
+                                <i data-lucide="facebook" class="w-4 h-4"></i>
+                                <span data-i18n="footer_fb_btn">Facebook Page: Green Heaven</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Categories -->
+                    <div class="lg:col-span-3 space-y-3">
+                        <h4 data-i18n="footer_cat_title" class="font-sans text-sm font-bold uppercase tracking-wider text-botanical-900">Plant Categories</h4>
+                        <ul class="space-y-2 text-sm text-botanical-700">
+                            <li><a href="#shop-section" onclick="selectCategory('Indoor Plants')" data-i18n="cat_indoor" class="hover:text-botanical-900 transition-colors">Indoor Air-Purifying Plants</a></li>
+                            <li><a href="#shop-section" onclick="selectCategory('Outdoor Plants')" data-i18n="cat_outdoor" class="hover:text-botanical-900 transition-colors">Outdoor & Garden Plants</a></li>
+                            <li><a href="#shop-section" onclick="selectCategory('Succulents & Cacti')" data-i18n="cat_succulents" class="hover:text-botanical-900 transition-colors">Succulents & Cacti</a></li>
+                            <li><a href="#shop-section" onclick="selectCategory('Flowering Plants')" data-i18n="cat_flowering" class="hover:text-botanical-900 transition-colors">Balcony Flowering Plants</a></li>
+                            <li><a href="#shop-section" onclick="selectCategory('Pots & Planters')" data-i18n="cat_pots" class="hover:text-botanical-900 transition-colors">Ceramic Pots & Soil Mixes</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <h4 data-i18n="footer_contact_title" class="font-sans text-sm font-bold uppercase tracking-wider text-botanical-900">Contact Green Heaven</h4>
+                        <ul class="space-y-3 text-sm text-botanical-700">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-botanical-700 shrink-0 mt-1"></i>
+                                <span data-i18n="footer_address">Khagan, Birulia, Savar, Dhaka</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="phone" class="w-4 h-4 text-botanical-700 shrink-0"></i>
+                                <a href="tel:01753539853" data-i18n="footer_phone" class="hover:text-botanical-950 font-medium">01753539853 (Phone & WhatsApp: 01753539853)</a>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="facebook" class="w-4 h-4 text-botanical-700 shrink-0"></i>
+                                <a href="https://www.facebook.com/search/top?q=Green%20Heaven" target="_blank" rel="noopener noreferrer" class="hover:text-botanical-950 font-medium">Facebook: Green Heaven</a>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="globe" class="w-4 h-4 text-botanical-700 shrink-0"></i>
+                                <span>www.greenheaven.bd</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-botanical-600">
+                    <p data-i18n="footer_rights">© 2026 Green Heaven (greenheaven.bd). All rights reserved.</p>
+                    <div class="flex items-center gap-4">
+                        <span>bKash</span>
+                        <span>•</span>
+                        <span>Nagad</span>
+                        <span>•</span>
+                        <span data-i18n="cod_short">Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 2: SECURE ADMIN DASHBOARD                                            -->
+    <!-- ========================================================================= -->
+    <section id="admin-dashboard-view" class="hidden min-h-screen bg-botanical-50 pb-20">
+        <!-- Admin Top Bar -->
+        <div class="bg-botanical-900 text-white border-b border-botanical-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span data-i18n="admin_badge" class="px-2.5 py-0.5 rounded-full bg-botanical-700 text-botanical-200 text-[11px] font-bold uppercase tracking-wider">Owner Control Panel</span>
+                        <span class="text-xs text-botanical-300">greenheaven.bd</span>
+                    </div>
+                    <h1 data-i18n="admin_title" class="text-2xl sm:text-3xl font-bold mt-1">Green Heaven Management Studio</h1>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="switchView('storefront')" class="px-4 py-2 rounded-xl bg-botanical-800 hover:bg-botanical-700 text-botanical-100 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span data-i18n="admin_btn_store">View Live Store</span>
+                    </button>
+                    <button onclick="openSecurityModal()" class="px-4 py-2 rounded-xl bg-botanical-800 hover:bg-botanical-700 text-botanical-100 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                        <span data-i18n="admin_btn_security">Security Settings</span>
+                    </button>
+                    <button onclick="adminLogout()" class="px-4 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span data-i18n="admin_btn_logout">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            
+            <!-- KPI Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <div class="bg-white p-5 rounded-2xl border border-botanical-200/80 shadow-2xs">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="kpi_plants_lbl" class="text-xs font-bold uppercase tracking-wider text-botanical-500">Total Plants Listed</span>
+                        <div class="w-9 h-9 rounded-xl bg-botanical-100 text-botanical-800 flex items-center justify-center">
+                            <i data-lucide="sprout" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-total-products" class="font-editorial text-3xl font-bold text-botanical-900 mt-2">0</p>
+                    <p id="kpi-stock-status" class="text-xs text-botanical-600 mt-1">All items active</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-botanical-200/80 shadow-2xs">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="kpi_orders_lbl" class="text-xs font-bold uppercase tracking-wider text-botanical-500">Customer Orders</span>
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-total-orders" class="font-editorial text-3xl font-bold text-botanical-900 mt-2">0</p>
+                    <p id="kpi-pending-orders" class="text-xs text-amber-700 font-medium mt-1">0 pending confirmation</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-botanical-200/80 shadow-2xs">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="kpi_rev_lbl" class="text-xs font-bold uppercase tracking-wider text-botanical-500">Gross Revenue</span>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                            <i data-lucide="banknote" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-total-revenue" class="font-editorial text-3xl font-bold text-botanical-900 mt-2">৳0</p>
+                    <p data-i18n="kpi_rev_sub" class="text-xs text-botanical-600 mt-1">Includes delivery charges</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-botanical-200/80 shadow-2xs">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="kpi_low_lbl" class="text-xs font-bold uppercase tracking-wider text-botanical-500">Low / Out of Stock</span>
+                        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center">
+                            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-low-stock" class="font-editorial text-3xl font-bold text-botanical-900 mt-2">0</p>
+                    <p data-i18n="kpi_low_sub" class="text-xs text-botanical-600 mt-1">Items with ≤ 3 units left</p>
+                </div>
+            </div>
+
+            <!-- Admin Tab Switcher & Primary CTA -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="inline-flex p-1.5 rounded-2xl bg-white border border-botanical-200 shadow-2xs self-start">
+                    <button id="tab-btn-products" onclick="switchAdminTab('products')" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-botanical-800 text-white transition-all flex items-center gap-2">
+                        <i data-lucide="leaf" class="w-4 h-4"></i>
+                        <span data-i18n="admin_tab_inventory">Plant Inventory</span>
+                    </button>
+                    <button id="tab-btn-orders" onclick="switchAdminTab('orders')" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-botanical-700 hover:text-botanical-900 transition-all flex items-center gap-2">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                        <span data-i18n="admin_tab_orders">Customer Orders</span>
+                        <span id="admin-orders-pill" class="px-2 py-0.5 text-xs rounded-full bg-terracotta-500 text-white font-bold">0</span>
+                    </button>
+                </div>
+
+                <button id="add-plant-cta" onclick="openProductEditorModal()" class="px-6 py-3 rounded-xl bg-botanical-800 hover:bg-botanical-900 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span data-i18n="admin_btn_add_plant">Add New Plant</span>
+                </button>
+            </div>
+
+            <!-- ADMIN TAB 1: PLANT INVENTORY MANAGEMENT -->
+            <div id="admin-products-panel" class="bg-white rounded-3xl border border-botanical-200/90 shadow-2xs overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-botanical-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 data-i18n="admin_inv_title" class="text-2xl font-bold text-botanical-900">Manage Plants & Pricing</h2>
+                        <p data-i18n="admin_inv_sub" class="text-xs text-botanical-600">Edit prices inline, toggle availability, upload new plant photos, or add new arrivals anytime.</p>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="admin-product-search" 
+                        oninput="renderAdminProductsTable()"
+                        data-i18n-placeholder="admin_inv_search"
+                        placeholder="Filter inventory..." 
+                        class="px-4 py-2 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-600 w-full sm:w-64"
+                    >
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-botanical-50/80 border-b border-botanical-200/70 text-[11px] font-bold uppercase tracking-wider text-botanical-600">
+                                <th data-i18n="tbl_plant" class="py-3.5 px-5">Plant & Image</th>
+                                <th data-i18n="tbl_cat" class="py-3.5 px-4">Category</th>
+                                <th data-i18n="tbl_price" class="py-3.5 px-4">Price (BDT)</th>
+                                <th data-i18n="tbl_stock" class="py-3.5 px-4">Stock Qty</th>
+                                <th data-i18n="tbl_avail" class="py-3.5 px-4">Availability</th>
+                                <th data-i18n="tbl_actions" class="py-3.5 px-5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody" class="divide-y divide-botanical-100 text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 2: CUSTOMER ORDERS MANAGEMENT -->
+            <div id="admin-orders-panel" class="hidden bg-white rounded-3xl border border-botanical-200/90 shadow-2xs overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-botanical-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 data-i18n="admin_ord_title" class="text-2xl font-bold text-botanical-900">Customer Orders</h2>
+                        <p data-i18n="admin_ord_sub" class="text-xs text-botanical-600">Track customer contact details, delivery addresses, payment methods, and update fulfillment status.</p>
+                    </div>
+                    <select id="admin-order-status-filter" onchange="renderAdminOrdersTable()" class="px-4 py-2 rounded-xl border border-botanical-200 text-sm bg-white focus:outline-none focus:border-botanical-600">
+                        <option value="ALL" data-i18n="opt_all_status">All Order Statuses</option>
+                        <option value="Pending" data-i18n="opt_pending">Pending</option>
+                        <option value="Confirmed" data-i18n="opt_confirmed">Confirmed</option>
+                        <option value="Shipped" data-i18n="opt_shipped">Shipped</option>
+                        <option value="Delivered" data-i18n="opt_delivered">Delivered</option>
+                        <option value="Cancelled" data-i18n="opt_cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div id="admin-orders-list" class="divide-y divide-botanical-100">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 1: INDIVIDUAL PRODUCT DETAILS MODAL                                 -->
+    <!-- ========================================================================= -->
+    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-botanical-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-botanical-200 animate-fade-in max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-botanical-100">
+                <span id="modal-prod-category" class="text-xs font-bold uppercase tracking-widest text-botanical-600">Indoor Plants</span>
+                <button onclick="closeProductDetailModal()" class="p-2 rounded-full hover:bg-botanical-100 text-botanical-700 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="overflow-y-auto p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-7 items-center">
+                <div class="rounded-2xl overflow-hidden bg-botanical-100 aspect-square border border-botanical-200/60">
+                    <img id="modal-prod-image" src="" alt="Plant Image" class="w-full h-full object-cover">
+                </div>
+                
+                <div class="space-y-4">
+                    <div id="modal-prod-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">In Stock</div>
+                    <h3 id="modal-prod-name" class="text-3xl font-bold text-botanical-900 leading-tight">Plant Name</h3>
+                    <p id="modal-prod-price" class="text-2xl font-bold text-botanical-800">৳850</p>
+                    <p id="modal-prod-desc" class="text-sm text-botanical-700 leading-relaxed">Plant description goes here.</p>
+                    
+                    <!-- Botanical Care Specs -->
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="p-3 rounded-xl bg-botanical-50 border border-botanical-100">
+                            <span data-i18n="spec_light" class="text-[11px] font-bold uppercase text-botanical-500 block">Light Needs</span>
+                            <span id="modal-prod-light" class="text-xs font-semibold text-botanical-900">Bright Indirect Light</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-botanical-50 border border-botanical-100">
+                            <span data-i18n="spec_water" class="text-[11px] font-bold uppercase text-botanical-500 block">Watering</span>
+                            <span id="modal-prod-water" class="text-xs font-semibold text-botanical-900">Once a Week</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        <button id="modal-add-to-cart-btn" class="w-full py-3.5 px-6 rounded-full bg-botanical-800 hover:bg-botanical-900 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span data-i18n="btn_add_to_cart_full">Add to Shopping Cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- DRAWER: SLIDE-OVER SHOPPING CART & CHECKOUT                               -->
+    <!-- ========================================================================= -->
+    <div id="cart-drawer-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 hidden bg-botanical-900/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream-100 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 bg-white border-b border-botanical-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-botanical-800"></i>
+                <h3 id="cart-drawer-title" class="text-2xl font-bold text-botanical-900">Your Plant Cart</h3>
+            </div>
+            <button onclick="closeCartDrawer()" class="p-2 rounded-full hover:bg-botanical-100 text-botanical-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Step 1: Cart Items View -->
+        <div id="cart-items-step" class="flex-1 flex flex-col overflow-hidden">
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Cart Summary Footer -->
+            <div id="cart-summary-footer" class="p-6 bg-white border-t border-botanical-200 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-botanical-600">
+                        <span data-i18n="cart_subtotal">Subtotal</span>
+                        <span id="cart-subtotal" class="font-semibold text-botanical-900">৳0</span>
+                    </div>
+                    <div class="flex justify-between text-botanical-600">
+                        <span data-i18n="cart_est_del">Estimated Delivery</span>
+                        <span id="cart-delivery-preview" class="font-semibold text-botanical-900">৳80</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-botanical-900 pt-2 border-t border-botanical-100">
+                        <span data-i18n="cart_total">Total</span>
+                        <span id="cart-total-preview">৳0</span>
+                    </div>
+                </div>
+
+                <button onclick="showCheckoutStep()" class="w-full py-3.5 px-6 rounded-full bg-botanical-800 hover:bg-botanical-900 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                    <span data-i18n="cart_btn_checkout">Proceed to Order Checkout</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Customer Checkout Form -->
+        <div id="checkout-form-step" class="hidden flex-1 flex-col overflow-hidden">
+            <form id="customer-order-form" onsubmit="submitCustomerOrder(event)" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <button type="button" onclick="showCartStep()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-botanical-700 hover:text-botanical-900 mb-1">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="chk_back">Back to Cart Items</span>
+                </button>
+
+                <div data-i18n="chk_info_box" class="bg-botanical-100/80 p-3.5 rounded-2xl border border-botanical-200 text-xs text-botanical-800">
+                    Complete your delivery details below. Our team will confirm your order via phone/WhatsApp before dispatch.
+                </div>
+
+                <div>
+                    <label data-i18n="chk_name_lbl" class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Full Name *</label>
+                    <input type="text" id="cust-name" required data-i18n-placeholder="chk_name_ph" placeholder="e.g., Nusrat Jahan" class="w-full px-4 py-2.5 rounded-xl bg-white border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                </div>
+
+                <div>
+                    <label data-i18n="chk_phone_lbl" class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Phone Number (Bangladesh) *</label>
+                    <input type="tel" id="cust-phone" required placeholder="e.g., 017XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                </div>
+
+                <div>
+                    <label data-i18n="chk_zone_lbl" class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Delivery Zone *</label>
+                    <select id="cust-zone" onchange="updateCheckoutTotals()" class="w-full px-4 py-2.5 rounded-xl bg-white border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                        <option value="dhaka" data-i18n="chk_zone_dhaka">Inside Dhaka City (৳80)</option>
+                        <option value="outside" data-i18n="chk_zone_outside">Outside Dhaka / Nationwide Courier (৳150)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label data-i18n="chk_addr_lbl" class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Full Delivery Address *</label>
+                    <textarea id="cust-address" rows="2" required data-i18n-placeholder="chk_addr_ph" placeholder="House, Road, Area / District..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700"></textarea>
+                </div>
+
+                <div>
+                    <label data-i18n="chk_pay_lbl" class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Payment Method *</label>
+                    <select id="cust-payment" class="w-full px-4 py-2.5 rounded-xl bg-white border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                        <option value="Cash on Delivery" data-i18n="chk_pay_cod">Cash on Delivery (COD)</option>
+                        <option value="bKash">bKash Mobile Payment</option>
+                        <option value="Nagad">Nagad Mobile Payment</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label data-i18n="chk_note_lbl" class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Special Note (Optional)</label>
+                    <input type="text" id="cust-note" data-i18n-placeholder="chk_note_ph" placeholder="Gift message or delivery instruction..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white border border-botanical-200 space-y-1.5 text-sm">
+                    <div class="flex justify-between text-botanical-600">
+                        <span data-i18n="chk_sub_lbl">Plants Subtotal</span>
+                        <span id="checkout-subtotal" class="font-semibold text-botanical-900">৳0</span>
+                    </div>
+                    <div class="flex justify-between text-botanical-600">
+                        <span data-i18n="chk_ship_lbl">Delivery Fee</span>
+                        <span id="checkout-shipping" class="font-semibold text-botanical-900">৳80</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-botanical-900 pt-2 border-t border-botanical-100">
+                        <span data-i18n="chk_payable_lbl">Payable Amount</span>
+                        <span id="checkout-grand-total">৳0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-botanical-800 hover:bg-botanical-900 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span data-i18n="chk_submit_btn">Confirm & Place Order</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 2: SECURE ADMIN LOGIN MODAL                                         -->
+    <!-- ========================================================================= -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-botanical-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-botanical-200 animate-fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-botanical-800 text-white flex items-center justify-center">
+                    <i data-lucide="shield-lock" class="w-5 h-5"></i>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="p-2 rounded-full hover:bg-botanical-100 text-botanical-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <h3 data-i18n="login_title" class="text-3xl font-bold text-botanical-900">Admin Portal Login</h3>
+            <p data-i18n="login_sub" class="text-xs text-botanical-600 mt-1 mb-5">Authorized access only for Green Heaven (`greenheaven.bd`) store management.</p>
+
+            <!-- Demo Credentials Helper Box -->
+            <div class="p-3.5 rounded-2xl bg-botanical-50 border border-botanical-200/90 text-xs text-botanical-800 mb-5 space-y-1">
+                <p class="font-bold text-botanical-900 flex items-center gap-1.5">
+                    <i data-lucide="info" class="w-3.5 h-3.5 text-botanical-600"></i>
+                    <span data-i18n="login_cred_title">Store Owner Access Credentials:</span>
+                </p>
+                <p>Admin ID: <code class="px-1.5 py-0.5 bg-white rounded border border-botanical-200 font-mono">admin@greenheaven.bd</code></p>
+                <p>Password: <code id="demo-password-hint" class="px-1.5 py-0.5 bg-white rounded border border-botanical-200 font-mono">GreenHeaven2026</code></p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label data-i18n="login_id_lbl" class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Admin Email / ID</label>
+                    <input type="text" id="login-email" required value="admin@greenheaven.bd" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                </div>
+                <div>
+                    <label data-i18n="login_pass_lbl" class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter admin password" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                </div>
+                <p id="login-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
+                <button type="submit" data-i18n="login_submit_btn" class="w-full py-3.5 rounded-full bg-botanical-800 hover:bg-botanical-900 text-white font-semibold text-sm transition-all shadow-md">
+                    Authenticate & Enter Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 3: ADMIN ADD / EDIT PLANT MODAL (WITH IMAGE UPLOAD)                 -->
+    <!-- ========================================================================= -->
+    <div id="product-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-botanical-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-botanical-200 animate-fade-in max-h-[92vh] flex flex-col">
+            <div class="px-6 py-4 bg-botanical-50 border-b border-botanical-200 flex items-center justify-between">
+                <h3 id="editor-modal-title" class="text-2xl font-bold text-botanical-900">Add New Plant</h3>
+                <button onclick="closeProductEditorModal()" class="p-2 rounded-full hover:bg-botanical-200/60 text-botanical-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="product-editor-form" onsubmit="saveProductFromEditor(event)" class="p-6 overflow-y-auto space-y-5">
+                <input type="hidden" id="edit-prod-id">
+
+                <!-- Image Upload & Preview Section -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-botanical-50/70 p-4 rounded-2xl border border-botanical-200/80">
+                    <div class="sm:col-span-4">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-white border border-botanical-200">
+                            <img id="edit-prod-preview" src="https://placehold.co/400x400/E3ECE4/1B3B2B?text=Plant+Photo" alt="Preview" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="sm:col-span-8 space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-botanical-800 mb-1">Upload Plant Image (From Device)</label>
+                            <input type="file" id="edit-prod-file" accept="image/*" onchange="handlePlantImageUpload(event)" class="block w-full text-xs text-botanical-700 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-botanical-800 file:text-white hover:file:bg-botanical-900 cursor-pointer">
+                        </div>
+                        <div class="relative flex py-1 items-center">
+                            <div class="grow border-t border-botanical-200"></div>
+                            <span class="shrink mx-3 text-[11px] uppercase text-botanical-500 font-semibold">Or paste image URL</span>
+                            <div class="grow border-t border-botanical-200"></div>
+                        </div>
+                        <input type="url" id="edit-prod-img-url" oninput="updateEditorImagePreview(this.value)" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-botanical-200 text-xs focus:outline-none focus:border-botanical-700">
+                    </div>
+                </div>
+
+                <!-- Plant Name & Category -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Plant Name *</label>
+                        <input type="text" id="edit-prod-name" required placeholder="e.g., Monstera Deliciosa" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Category *</label>
+                        <select id="edit-prod-category" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm bg-white focus:outline-none focus:border-botanical-700">
+                            <option value="Indoor Plants">Indoor Plants</option>
+                            <option value="Outdoor Plants">Outdoor Plants</option>
+                            <option value="Succulents & Cacti">Succulents & Cacti</option>
+                            <option value="Flowering Plants">Flowering Plants</option>
+                            <option value="Rare & Exotic">Rare & Exotic</option>
+                            <option value="Pots & Planters">Pots & Planters</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Price, Stock & Availability -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Price (৳ BDT) *</label>
+                        <input type="number" id="edit-prod-price" required min="1" placeholder="850" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Stock Quantity *</label>
+                        <input type="number" id="edit-prod-stock" required min="0" placeholder="15" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Availability Status</label>
+                        <select id="edit-prod-available" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm bg-white focus:outline-none focus:border-botanical-700">
+                            <option value="true">In Stock (Visible)</option>
+                            <option value="false">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Care Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Sunlight Requirement</label>
+                        <input type="text" id="edit-prod-light" placeholder="Bright Indirect Light" value="Bright Indirect Light" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Watering Schedule</label>
+                        <input type="text" id="edit-prod-water" placeholder="Once every 5–7 days" value="Once every 5–7 days" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">Plant Description *</label>
+                    <textarea id="edit-prod-desc" rows="3" required placeholder="Describe pot size, foliage beauty, and care tips..." class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeProductEditorModal()" class="px-5 py-2.5 rounded-xl border border-botanical-200 text-sm font-semibold text-botanical-700 hover:bg-botanical-50">Cancel</button>
+                    <button type="submit" class="px-7 py-2.5 rounded-xl bg-botanical-800 hover:bg-botanical-900 text-white text-sm font-semibold shadow-sm">Save Plant Details</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 4: ADMIN SECURITY SETTINGS MODAL                                    -->
+    <!-- ========================================================================= -->
+    <div id="security-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-botanical-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-botanical-200 animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold text-botanical-900">Admin Security Settings</h3>
+                <button onclick="closeSecurityModal()" class="p-2 rounded-full hover:bg-botanical-100 text-botanical-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-botanical-600 mb-4">Update your admin password to keep your Green Heaven dashboard protected.</p>
+            <form onsubmit="updateAdminPassword(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-botanical-700 mb-1.5">New Strong Password (Min 8 chars)</label>
+                    <input type="password" id="new-admin-password" required minlength="8" placeholder="Enter new password" class="w-full px-4 py-2.5 rounded-xl border border-botanical-200 text-sm focus:outline-none focus:border-botanical-700">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-botanical-800 hover:bg-botanical-900 text-white text-sm font-semibold">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 5: CUSTOM DELETE CONFIRMATION MODAL                                 -->
+    <!-- ========================================================================= -->
+    <div id="confirm-delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-botanical-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-botanical-200 text-center animate-fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-botanical-900 mb-1">Remove This Plant?</h3>
+            <p id="delete-modal-text" class="text-xs text-botanical-600 mb-6">This will permanently delete the plant from your Green Heaven catalog.</p>
+            <div class="flex items-center gap-3">
+                <button onclick="closeConfirmDeleteModal()" class="flex-1 py-2.5 rounded-xl border border-botanical-200 text-sm font-semibold text-botanical-700 hover:bg-botanical-50">Cancel</button>
+                <button id="confirm-delete-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- APPLICATION LOGIC (IN-MEMORY STATE, AUTH, STOREFRONT & ADMIN ENGINE)      -->
+    <!-- ========================================================================= -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+body {
+    background-color: #F9F8F4;
+    color: #18231D;
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+    overflow-x: hidden;
+}
+h1, h2, h3, .font-editorial {
+    font-family: 'Cormorant Garamond', 'Hind Siliguri', Georgia, serif;
+}
+.glass-nav {
+    background: rgba(249, 248, 244, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.card-hover {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 35px -10px rgba(27, 59, 43, 0.12);
+}
+.img-zoom {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .img-zoom {
+    transform: scale(1.06);
+}
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F9F8F4;
+}
+::-webkit-scrollbar-thumb {
+    background: #C5D8C7;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6E9975;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.35s ease-out forwards;
+}
